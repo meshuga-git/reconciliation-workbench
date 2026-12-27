@@ -14,14 +14,6 @@ An offline, file-based prototype for reviewing bank payments, open invoices/bill
 
 No Python, Node.js, installer, server, account, internet connection, or API key is needed to open the supplied application. The ZIP reader is bundled locally. Developer test dependencies are separate. Choose English or Polski inside the application.
 
-## Changes in 2.1.0
-
-- **Field-specific column menus.** Each mapping field presents relevant column choices. Unfamiliar headers remain available through an explicit per-field control, and existing mappings remain visible. You still inspect and confirm the interpreted source before applying it.
-- **Accounting system selector.** Choose **QuickBooks Online (QBO)** or **Xero**. Older saved workspaces retain their original system value rather than silently changing it.
-- **Files tied to each case.** Open **examples/index.html** for the five numbered demonstrations, file download links, exact import settings and expected outcomes. Each case has a real Excel workbook as an open-item alternative, alongside its CSV sources. The optional `.qbo` example is a bank statement.
-- **Reconcile this client.** This is the new action label. It generates the same explainable local suggestions for review.
-
-Application release **2.1.0** retains matching engine **2.0.0** and workspace schema **1**. The matching rules have not changed. Keeping the engine version preserves valid approvals and history in saved 2.0 workspaces; changing a source, rule or client scope still invalidates the affected review context visibly.
 
 ## Which files belong to which demonstration?
 
@@ -113,10 +105,6 @@ A browser download request does not prove a file reached disk. The application k
 | XLSX archive | 1,000 ZIP entries, 16 MiB aggregate expanded bytes, 200,000 XML element starts per part, 100,000 populated selected-sheet cells |
 
 CSV/XLSX selection reads a bounded source of up to 6,001 rows, including headings; the selected data must remain within 5,000 records. Limits are not additive capacity promises: source text, metadata, rule contexts, review history and JSON escaping all consume the total budget. A project that can be saved can still exceed a report's independent budget. Split large scopes or shorten input columns explicitly; the application never truncates accounting records to create an apparently successful result.
-
-## Existing Core 1.0.1 projects
-
-Workbench uses a new, explicit project format. Earlier approvals are not silently converted. The ZIP includes `legacy/Polish-Reconciliation-Core-1.0.1.html`; use it to open earlier `reconciliation-core` JSON files. Keep the old JSON with that application. Start a new Workbench workspace with confirmed input interpretations for the expanded relationships.
 
 ## Developer files
 
